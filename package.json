@@ -1,0 +1,35 @@
+{
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-handlebars": "^8.0.3",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.12.3",
+    "socket.io": "^4.8.4"
+  },
+  "name": "lombardiyasociados",
+  "version": "1.0.0",
+  "description": "El proyecto está organizado bajo una **arquitectura en capas** (MVC + DAO/DTO/Services) para separar responsabilidades, facilitar el mantenimiento y escalar el código de forma ordenada.",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Monica1270/inmobiliaria.github.io.git"
+  },
+  "keywords": [],
+  "author": "Mónica Lombardi",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Monica1270/inmobiliaria.github.io/issues"
+  },
+  "homepage": "https://github.com/Monica1270/inmobiliaria.github.io#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

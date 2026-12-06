@@ -1,0 +1,378 @@
+/* =========================================================
+   SISTEMA DE TOKENS: MODO CLARO VS. MODO OSCURO (PALETA 2026)
+   ========================================================= */
+:root {
+  --bg-primary: #F3F0ED;          /* Grava suave */
+  --bg-surface: #FFFFFF;          /* Blanco limpio */
+  --bg-elevated: #CAC0B8;         /* Color Grava real */
+  --accent-primary: #3A3734;      /* Tono 217 */
+  --accent-on-primary: #FFFFFF;
+  --accent-secondary: #B91C1C;    /* Rojo institucional Lombardi */
+  --text-primary: #3A3734;        /* Tono 217 */
+  --text-secondary: #524E4A;      /* Tono 275 */
+  --text-muted-arq: #9D9991;      /* Color Zepelín */
+  --border-subtle: #CAC0B8;       /* Borde Grava */
+}
+
+[data-theme="dark"] {
+  --bg-primary: #242220;
+  --bg-surface: #3A3734;
+  --bg-elevated: #524E4A;
+  --accent-primary: #CAC0B8;
+  --accent-on-primary: #3A3734;
+  --accent-secondary: #DC2626;
+  --text-primary: #F3F0ED;
+  --text-secondary: #CAC0B8;
+  --text-muted-arq: #9D9991;
+  --border-subtle: #524E4A;
+}
+
+/* =========================================================
+   ESTILOS GENERALES Y ADAPTACIÓN DE BOOTSTRAP
+   ========================================================= */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .card-title {
+  color: var(--text-primary);
+}
+
+.text-muted, .text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.bg-light {
+  background-color: var(--bg-elevated) !important;
+}
+
+.border-top, .border-bottom, .border {
+  border-color: var(--border-subtle) !important;
+}
+
+/* Tarjetas (Propiedades y Formularios) */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary);
+}
+
+.card-footer {
+  background-color: var(--bg-surface) !important;
+  border-top-color: var(--border-subtle) !important;
+}
+
+/* Inputs y Selects */
+.form-control, .form-select {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 0.2rem rgba(185, 28, 28, 0.2);
+}
+
+/* Botones principales */
+.btn-primary {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+  color: #FFFFFF;
+}
+
+.btn-outline-primary {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+}
+
+/* Etiquetas y Detalles */
+.badge.bg-primary {
+  background-color: var(--accent-secondary) !important;
+  color: #FFFFFF !important;
+}
+
+.badge.bg-dark {
+  background-color: var(--accent-primary) !important;
+  color: var(--accent-on-primary) !important;
+}
+
+.text-primary {
+  color: var(--accent-secondary) !important;
+}
+
+/* =========================================================
+   HEADER Y BARRA DE NAVEGACIÓN (nav.handlebars)
+   ========================================================= */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  height: 55px;
+  width: auto;
+}
+
+.nav-lista {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-lista a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-lista a:hover {
+  color: var(--accent-secondary);
+}
+
+/* Botón y Dropdown de Usuario */
+.dropdown {
+  position: relative;
+}
+
+.btn-usuario {
+  background-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-usuario:hover {
+  background-color: var(--accent-secondary);
+  color: #FFFFFF;
+}
+
+.dropdown-contenido {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 115%;
+  background-color: var(--bg-surface);
+  min-width: 220px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  z-index: 1050;
+  overflow: hidden;
+}
+
+.dropdown-contenido.mostrar {
+  display: block;
+}
+
+.dropdown-contenido a {
+  display: block;
+  padding: 0.65rem 1rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.dropdown-contenido a:hover {
+  background-color: var(--bg-elevated);
+  color: var(--accent-secondary);
+}
+
+/* Botón opcional de cambio de tema (Sol/Luna) */
+.btn-tema {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.list-group-item {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+/* =========================================================
+   MENÚ MÓVIL (DRAWER LATERAL)
+   ========================================================= */
+.btn-hamburguesa,
+.drawer-header,
+.drawer-overlay {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .btn-hamburguesa {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+
+  .drawer-overlay.activo {
+    display: block;
+  }
+
+  .drawer-nav {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 270px;
+    height: 100vh;
+    background: var(--bg-surface);
+    z-index: 1050;
+    padding: 1.5rem;
+    transition: right 0.3s ease;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .drawer-nav.abierto {
+    right: 0;
+  }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: var(--accent-secondary);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .btn-cerrar {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .nav-lista {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .dropdown-contenido {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding-left: 0.75rem;
+  }
+}
+
+/* =========================================================
+   CLASES PARA SECCIÓN HISTORIA (COMPATIBLE CON MODO OSCURO)
+   ========================================================= */
+.bg-grava-suave {
+  background-color: var(--bg-primary) !important;
+}
+
+.bg-grava {
+  background-color: var(--bg-elevated) !important;
+}
+
+.bg-superficie-arq {
+  background-color: var(--bg-surface) !important;
+}
+
+.text-zepelin {
+  color: var(--text-muted-arq) !important;
+}
+
+.text-tono-217 {
+  color: var(--text-primary) !important;
+}
+
+.text-tono-275 {
+  color: var(--text-secondary) !important;
+}
+
+.text-lombardi {
+  color: var(--accent-secondary) !important;
+}
+/* =========================================================
+   ACCESIBILIDAD (BAJA VISIÓN Y LECTORES DE PANTALLA)
+   ========================================================= */
+body {
+  line-height: 1.65;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-secondary) !important;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   TARJETAS ELEVADAS (ESTILO FLOTANTE SUAVE)
+   ========================================================= */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(202, 192, 184, 0.35) !important;
+  border-radius: 18px !important;
+  color: var(--text-primary);
+  box-shadow: 0 12px 28px -6px rgba(36, 34, 32, 0.14), 
+              0 4px 10px -2px rgba(36, 34, 32, 0.06) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -6px rgba(36, 34, 32, 0.2), 
+              0 6px 14px -2px rgba(36, 34, 32, 0.08) !important;
+}
+
+[data-theme="dark"] .card {
+  border-color: rgba(82, 78, 74, 0.6) !important;
+  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.55) !important;
+}

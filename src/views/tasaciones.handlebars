@@ -1,0 +1,77 @@
+<div class="container py-5">
+    <div class="row g-5 align-items-center">
+        <!-- Info izquierda (Fuera del formulario) -->
+        <div class="col-lg-5">
+            <span class="badge bg-primary mb-2">Valoración Real de Mercado</span>
+            <h1 class="display-6 fw-bold mb-3">Tasá tu propiedad con nosotros</h1>
+            <p class="text-muted mb-4">
+                Conocemos en profundidad el mercado de Tortuguitas y zona norte. Evaluamos ubicación, estado constructivo y demanda actual para defender el valor real de tu inmueble.
+            </p>
+            <ul class="list-group list-group-flush rounded shadow-sm mb-4">
+                <li class="list-group-item">✓ Visita presencial y relevamiento técnico</li>
+                <li class="list-group-item">✓ Análisis comparativo de mercado</li>
+                <li class="list-group-item">✓ Publicación en portales líderes y cartera propia</li>
+            </ul>
+
+            <!-- Contacto directo por correo (Vicente + Copia a Mónica) -->
+            <div class="card p-3 border-0 bg-light">
+                <p class="small text-muted mb-1 fw-bold">Consultas directas de tasaciones:</p>
+                <a href="mailto:vicente@lombardiyasociados.com.ar?cc=monica@lombardiyasociados.com.ar&subject=Consulta%20por%20Tasación" class="small fw-bold text-decoration-none d-block">
+                    ✉️ vicente@lombardiyasociados.com.ar
+                </a>
+                <a href="mailto:monica@lombardiyasociados.com.ar?cc=vicente@lombardiyasociados.com.ar&subject=Consulta%20por%20Tasación" class="small fw-bold text-decoration-none d-block mt-1">
+                    ✉️ monica@lombardiyasociados.com.ar
+                </a>
+            </div>
+        </div>
+
+        <!-- Formulario derecha -->
+        <div class="col-lg-7">
+            <form action="/tasaciones" method="POST" class="card shadow-sm p-4">
+                <h4 class="mb-3">Solicitar Tasación</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre y Apellido *</label>
+                        <input type="text" name="nombre" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Teléfono / WhatsApp *</label>
+                        <input type="tel" name="telefono" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Operación deseada</label>
+                        <select name="operacion" class="form-select">
+                            <option value="Venta">Venta</option>
+                            <option value="Alquiler">Alquiler</option>
+                            <option value="Tasación judicial / sucesión">Tasación judicial / sucesión</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Tipo de inmueble</label>
+                        <select name="tipo" class="form-select">
+                            <option value="Casa / Chalet">Casa / Chalet</option>
+                            <option value="Departamento / PH">Departamento / PH</option>
+                            <option value="Local / Galpón">Local / Galpón</option>
+                            <option value="Terreno / Lote">Terreno / Lote</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Localidad / Dirección aproximada *</label>
+                        <input type="text" name="ubicacion" class="form-control" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Comentarios adicionales</label>
+                        <textarea name="comentarios" rows="3" class="form-control" placeholder="Ej: Cantidad de ambientes, estado general, metros aproximados..."></textarea>
+                    </div>
+                    <div class="col-12 d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Enviar solicitud de tasación</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

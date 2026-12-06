@@ -1,0 +1,44 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+            <div class="card p-4 p-md-5">
+                
+                <div class="text-center mb-4">
+                    <img src="/imagenesinmobiliaria/logo.png" alt="Lombardi y Asociados" style="height: 60px;" class="mb-3">
+                    <h1 class="h4 fw-bold mb-1">Iniciar Sesión</h1>
+                    <p class="small text-muted mb-0">Ingresá a tu portal de gestión o cuenta de cliente</p>
+                </div>
+
+                {{#if error}}
+                    <div class="alert alert-danger small py-2 text-center" role="alert">
+                        {{error}}
+                    </div>
+                {{/if}}
+
+                <form action="/api/auth/login" method="POST">
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="ejemplo@correo.com" required autocomplete="email">
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label for="password" class="form-label fw-semibold mb-1">Contraseña *</label>
+                        </div>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary btn-lg">Ingresar al Portal</button>
+                    </div>
+                </form>
+
+                <div class="text-center border-top pt-3 mt-2">
+                    <p class="small text-muted mb-1">¿Sos inquilino o propietario y aún no tenés clave?</p>
+                    <a href="/contacto" class="small fw-bold text-lombardi text-decoration-none">Solicitar acceso a la inmobiliaria</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+<header class="header">
+  <a href="/" class="logo-link" aria-label="Inicio Lombardi y Asociados">
+    <img src="/imagenesinmobiliaria/logo.png" alt="Lombardi y Asociados" class="logo">
+  </a>
+
+  <!-- Botón hamburguesa visible solo en celular/tablet -->
+  <button class="btn-hamburguesa" id="abrirDrawer" aria-label="Abrir menú de navegación">
+    ☰
+  </button>
+
+  <!-- Fondo oscuro detrás del menú en celular -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- Barra en PC / Panel lateral Drawer en celular -->
+  <nav class="drawer-nav" id="drawerMenu" aria-label="Menú principal">
+    <div class="drawer-header">
+      <span>Lombardi y Asociados</span>
+      <button class="btn-cerrar" id="cerrarDrawer" aria-label="Cerrar menú">&times;</button>
+    </div>
+
+    <ul class="nav-lista">
+      <li><a href="/#historia">Historia</a></li>
+      <li><a href="/propiedades?operacion=venta">Ventas</a></li>
+      <li><a href="/propiedades?operacion=alquiler">Alquileres</a></li>
+      <li><a href="/estudio">Estudio Jurídico</a></li>
+      <li><a href="/tasaciones">Tasaciones</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+
+      <!-- Desplegable de Usuario -->
+      <li class="dropdown">
+        <button type="button" class="btn-usuario" id="btnUsuarioMenu" aria-expanded="false">
+          {{#if usuario}}
+            {{usuario.nombre}} ▾
+          {{else}}
+            Usuario ▾
+          {{/if}}
+        </button>
+
+        <div class="dropdown-contenido" id="dropdownUsuario">
+          {{#if usuario}}
+            <a href="/portal">Mi Panel</a>
+            <a href="/logout">Cerrar Sesión</a>
+          {{else}}
+            <a href="/login">Iniciar Sesión</a>
+            <a href="/registro">Registrarse (Inquilino)</a>
+          {{/if}}
+        </div>
+      </li>
+
+      <!-- Controles de Accesibilidad y Tema -->
+      <li class="d-flex align-items-center gap-1">
+        <button type="button" class="btn-tema" id="btnAchicarLetra" title="Achicar texto" aria-label="Achicar tamaño de letra">A-</button>
+        <button type="button" class="btn-tema" id="btnAgrandarLetra" title="Agrandar texto" aria-label="Agrandar tamaño de letra">A+</button>
+        <button type="button" class="btn-tema" id="btnVozHover" title="Activar lectura por voz al pasar el cursor o tocar" aria-label="Activar o desactivar lectura por voz" aria-pressed="false">🔇</button>
+        <button type="button" class="btn-tema" id="btnCambiarTema" title="Cambiar modo claro/oscuro" aria-label="Cambiar modo claro u oscuro">🌙</button>
+      </li>
+    </ul>
+  </nav>
+</header>

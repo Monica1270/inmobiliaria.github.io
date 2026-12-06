@@ -1,0 +1,39 @@
+
+mi idea es que se loguen los inquilinos para subir archivos, fotos de las falla de las propiedades, transferencias realizadas. El propietario solamente que pueda subir o descargar sus comprobantes. El organizador que cumpla la funcion de organizador que seria mis hermanos y mi cu;ada y yo la administradora o mi sobrino. somos lo que sabemos del sistema
+
+¡Está clarísimo y tiene muchísimo sentido para administrar 70 propiedades en familia!
+Esa división de roles resuelve exactamente el día a día de una inmobiliaria familiar: evita llamadas interminables por WhatsApp preguntando por comprobantes o arreglos, y ordena quién toca qué dentro del sistema.
+
+1. Arquitectura de los 4 Roles en el Sistema
+
+Para que todo quede bien separado en la base de datos y en las vistas, vamos a trabajar con 4 roles definidos:
+
+Rol	Quiénes son	Qué ven y qué pueden hacer en su Panel
+admin	Vos y tu sobrino	Control total: Cargar, editar y eliminar las 70 propiedades; asignar inquilinos y propietarios a cada inmueble; gestionar usuarios y permisos; ver todos los comprobantes y reclamos.
+organizador	Tus hermanos y tu cuñada	Gestión operativa: Cargar y editar propiedades; revisar y aprobar transferencias subidas por inquilinos; gestionar reclamos de fallas/mantenimiento; subir comprobantes para propietarios. (Sin borrar propiedades ni cambiar configuraciones críticas).
+propietario	Dueños de los inmuebles	Portal de Liquidaciones: Ver sus propiedades administradas y subir o descargar sus comprobantes (liquidaciones mensuales, impuestos, expensas, facturas).
+inquilino	Quienes alquilan	Portal de Inquilinos: Ver el estado de su alquiler, subir comprobantes de transferencias realizadas y reportar fallas de la propiedad subiendo fotos y descripción del problema.
+
+
+2. Cómo se conectan las 70 propiedades con cada usuario
+
+Para que un inquilino o un propietario vea únicamente su propiedad y sus archivos (y no los de los demás), en MongoDB vamos a vincular cada propiedad con:
+• propietarioId: El usuario con rol propietario dueño de ese inmueble.
+• inquilinoId: El usuario con rol inquilino que vive o alquila actualmente ahí (si está disponible, queda vacío).
+Y además crearemos dos colecciones (o módulos) simples pero súper útiles:
+1. Comprobantes / Pagos: Guarda el archivo (PDF o foto), quién lo subió (inquilino u organizador/admin), a qué propiedad pertenece, el mes/año y el estado (Pendiente de revisión, Aprobado).
+2. Reportes de Fallas (Mantenimiento): Guarda la foto de la falla subida por el inquilino, la descripción (ej: "Pérdida de agua bajo mesada"), la propiedad y el estado (Abierto, En reparación, Resuelto) para que tus hermanos, tu cuñada, tu sobrino o vos le hagan seguimiento.
+
+3. Qué paquetes vamos a necesitar para esto
+
+Viendo tu package.json, ya tenés instalados mongoose, express-session y bcrypt (ideal para encriptar las contraseñas de todos). Solo nos va a faltar agregar multer más adelante para permitir la subida de fotos de propiedades, fotos de fallas y PDFs de transferencias/comprobantes.
+
+¿Por dónde arrancamos para construir esto paso a paso?
+
+
+¿Qué armamos primero?
+
+Conectar MongoDB y crear los modelos (Usuario y Propiedad)
+Armar las vistas públicas que faltan (Propiedades, Estudio, Tasaciones, Contacto)
+Armar el Login, Registro y los Paneles por rol (Inquilino, Propietario, Admin)
+Elegir el primer paso técnico

@@ -1,0 +1,13 @@
+## Estructura de Vistas (`views/`)
+
+```text
+views/
+├── layouts/
+│   └── main.handlebars            # Plantilla base principal de la aplicación
+├── partials/
+│   ├── nav.handlebars             # Barra de navegación reutilizable
+│   └── footer.handlebars          # Pie de página reutilizable
+├── admin/                         # Carpeta exclusiva para gestión interna
+│   ├── panelAdmin.handlebars      # Listado de las 70 propiedades (editar/borrar)
+│   └── cargarPropiedad.handlebars # Formulario técnico de carga de propiedades
+└── home.handlebars                # Vistas públicas (catálogo principal)

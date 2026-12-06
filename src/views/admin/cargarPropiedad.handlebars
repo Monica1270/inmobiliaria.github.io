@@ -1,0 +1,192 @@
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Cargar Nueva Propiedad</h2>
+        <span class="badge bg-secondary">Ficha Técnica</span>
+    </div>
+
+    <form action="/api/propiedades" method="POST" class="card shadow-sm p-4">
+        
+        <!-- 1. SELECTOR PRINCIPAL -->
+        <div class="row g-3 mb-4 pb-3 border-bottom bg-light p-3 rounded">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Tipo de Propiedad *</label>
+                <select name="tipoPropiedad" id="selectorTipo" class="form-select form-select-lg" required>
+                    <option value="casa">Casa</option>
+                    <option value="departamento">Departamento / PH</option>
+                    <option value="local">Local Comercial</option>
+                    <option value="terreno">Terreno / Lote</option>
+                    <option value="cochera">Cochera / Garage</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Operación *</label>
+                <select name="operacion" class="form-select form-select-lg" required>
+                    <option value="Venta">Venta</option>
+                    <option value="Alquiler">Alquiler</option>
+                    <option value="Alquiler por temporada">Alquiler por temporada</option>
+                    <option value="Tiempo compartido">Tiempo compartido</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Estado de la propiedad</label>
+                <select name="estadoPropiedad" class="form-select form-select-lg">
+                    <option value="Excelente">Excelente</option>
+                    <option value="Muy bueno">Muy bueno</option>
+                    <option value="Bueno">Bueno</option>
+                    <option value="Regular">Regular</option>
+                    <option value="A refaccionar">A refaccionar</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 2. DATOS GENERALES (COMUNES A TODAS) -->
+        <h5 class="text-primary mb-3">1. Ubicación y Valores</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label class="form-label">Título de publicación *</label>
+                <input type="text" name="titulo" class="form-control" placeholder="Ej: Chalet 4 amb. con pileta y quincho" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Moneda</label>
+                <select name="moneda" class="form-select">
+                    <option value="USD">USD</option>
+                    <option value="ARS">ARS ($)</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Precio *</label>
+                <input type="number" name="precio" class="form-control" required>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Localidad / Barrio *</label>
+                <input type="text" name="localidad" class="form-control" placeholder="Ej: Del Viso / Tortuguitas" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Calle *</label>
+                <input type="text" name="calle" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Altura</label>
+                <input type="text" name="altura" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">C.P.</label>
+                <input type="text" name="cp" class="form-control">
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Piso</label>
+                <input type="text" name="piso" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Depto.</label>
+                <input type="text" name="depto" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Expensas ($)</label>
+                <input type="number" name="expensas" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Tipo de expensas</label>
+                <select name="tipoExpensas" class="form-select">
+                    <option value="">Seleccionar...</option>
+                    <option value="No incluidas">No incluidas</option>
+                    <option value="Incluidas">Incluidas</option>
+                    <option value="A convenir">A convenir</option>
+                    <option value="No paga">No paga</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Antigüedad (años)</label>
+                <input type="number" name="antiguedad" class="form-control" placeholder="0 = A estrenar">
+            </div>
+        </div>
+
+        <!-- 3. SUPERFICIES Y CANTIDADES BÁSICAS -->
+        <h5 class="text-primary mb-3">2. Superficies y Distribución</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <label class="form-label">Sup. Terreno (m²)</label>
+                <input type="number" step="0.01" name="supTerreno" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Sup. Cubierta (m²)</label>
+                <input type="number" step="0.01" name="supCubierta" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Sup. Descubierta (m²)</label>
+                <input type="number" step="0.01" name="supDescubierta" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Long. Frente (m)</label>
+                <input type="number" step="0.01" name="longFrente" class="form-control">
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Cant. Plantas</label>
+                <input type="number" name="cantPlantas" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Dormitorios</label>
+                <input type="number" name="cantDormitorios" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Baños</label>
+                <input type="number" name="cantBanos" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Toilettes</label>
+                <input type="number" name="cantToilettes" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Cocheras</label>
+                <input type="number" name="cantCocheras" class="form-control">
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- BLOQUE EXCLUSIVO: CASA                                         -->
+        <!-- ============================================================== -->
+        <div id="bloque-casa" class="bloque-condicional border-top pt-4 mb-4">
+            <h5 class="text-success mb-3">3. Detalles de Casa</h5>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de unidad</label>
+                    <select name="subtipoCasa" class="form-select">
+                        <option value="Casa">Casa</option>
+                        <option value="Chalet">Chalet</option>
+                        <option value="Duplex">Dúplex</option>
+                        <option value="Triplex">Tríplex</option>
+                        <option value="Casa quinta">Casa quinta</option>
+                        <option value="Cabaña">Cabaña</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de techo</label>
+                    <select name="tipoTecho" class="form-select">
+                        <option value="">Seleccionar...</option>
+                        <option value="Teja">Teja</option>
+                        <option value="Losa">Losa</option>
+                        <option value="Chapa">Chapa</option>
+                        <option value="Pizarra">Pizarra</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de piso</label>
+                    <select name="tipoPiso" class="form-select">
+                        <option value="">Seleccionar...</option>
+                        <option value="Baldosa">Baldosa</option>
+                        <option value="Parquet">Parquet</option>
+                        <option value="Alfombra">Alfombra</option>
+                        <option value="Goma">Goma</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Medidas de ambientes de la casa -->
+            <p class="fw-bold small text-muted mb-2">Medidas de Ambientes (opcional)</p>
+            <div class="row g-2">
+                <div class="col-md-3"><input type="text" name="medidas[dormitorios]" class="form-control form-control-sm" placeholder="Dormitorios (ej: 3x3.5 / 4x4)"></div>
+                <div class="col-md-3"><input type="text" name="medidas[living]" class="form-control form-control-sm" placeholder="Living"></div>
+                <div class="col-md-3"><input type="text" name="medidas[comedor]" class="form-control form-control-sm" placeholder="Comedor"></div>
