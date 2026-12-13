@@ -11,6 +11,9 @@
         </div>
 
         <div class="d-flex flex-wrap gap-2">
+            <a href="/admin/estadisticas" class="btn btn-outline-secondary">
+                📊 Estadísticas y Visitas
+            </a>
             <a href="/admin/propiedades/nueva" class="btn btn-primary">
                 + Cargar Propiedad
             </a>
@@ -27,9 +30,7 @@
         <div class="col-6 col-lg-3">
             <div class="card p-3 h-100">
                 <span class="small text-muted fw-semibold">Cartera Total</span>
-                <div class="display-6 fw-bold text-tono-217 my-1">
-                    {{#if resumen.total}}{{resumen.total}}{{else}}{{propiedades.length}}{{/if}}
-                </div>
+                <div class="display-6 fw-bold text-tono-217 my-1">{{resumen.total}}</div>
                 <span class="small text-lombardi fw-semibold">Inmuebles activos</span>
             </div>
         </div>
@@ -37,9 +38,7 @@
         <div class="col-6 col-lg-3">
             <div class="card p-3 h-100">
                 <span class="small text-muted fw-semibold">Alquileres</span>
-                <div class="display-6 fw-bold text-tono-217 my-1">
-                    {{#if resumen.alquileres}}{{resumen.alquileres}}{{else}}70{{/if}}
-                </div>
+                <div class="display-6 fw-bold text-tono-217 my-1">{{resumen.alquileres}}</div>
                 <span class="small text-muted">Contratos administrados</span>
             </div>
         </div>
@@ -47,9 +46,7 @@
         <div class="col-6 col-lg-3">
             <div class="card p-3 h-100">
                 <span class="small text-muted fw-semibold">En Venta</span>
-                <div class="display-6 fw-bold text-tono-217 my-1">
-                    {{#if resumen.ventas}}{{resumen.ventas}}{{else}}10{{/if}}
-                </div>
+                <div class="display-6 fw-bold text-tono-217 my-1">{{resumen.ventas}}</div>
                 <span class="small text-muted">Publicadas en catálogo</span>
             </div>
         </div>
@@ -57,9 +54,7 @@
         <div class="col-6 col-lg-3">
             <div class="card p-3 h-100">
                 <span class="small text-muted fw-semibold">Pendientes del Mes</span>
-                <div class="display-6 fw-bold text-lombardi my-1">
-                    {{#if resumen.pendientes}}{{resumen.pendientes}}{{else}}4{{/if}}
-                </div>
+                <div class="display-6 fw-bold text-lombardi my-1">{{resumen.pendientes}}</div>
                 <span class="small text-muted">Pagos / Tasaciones por revisar</span>
             </div>
         </div>
@@ -70,26 +65,35 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
             <h2 class="h5 fw-bold mb-0">Cartera de Propiedades</h2>
             
-            <!-- Buscador rápido en vivo -->
-            <div style="min-width: 260px;">
-                <input type="text" id="buscadorAdmin" class="form-control form-control-sm" placeholder="🔍 Buscar por calle, localidad o inquilino...">
+            <!-- Filtros y Buscador rápido en vivo -->
+            <div class="d-flex flex-wrap gap-2">
+                <select id="filtroRapidoAdmin" class="form-select form-select-sm" style="width: auto;">
+                    <option value="todas">Todas ({{resumen.total}})</option>
+                    <option value="alquiler">Solo Alquileres</option>
+                    <option value="venta">Solo Ventas</option>
+                    <option value="antiguas">⚠️ +90 días publicadas</option>
+                </select>
+                <div style="min-width: 240px;">
+                    <input type="text" id="buscadorAdmin" class="form-control form-control-sm" placeholder="🔍 Buscar calle, localidad o cliente...">
+                </div>
             </div>
         </div>
 
         <div class="table-responsive">
-            <table class="table align-middle mb-0" id="tablaPropiedadesAdmin">
+            <table class="table table-hover align-middle mb-0" id="tablaPropiedadesAdmin">
                 <thead>
                     <tr class="small text-uppercase text-muted border-bottom">
                         <th>Inmueble</th>
                         <th>Operación</th>
                         <th>Valor</th>
+                        <th>Publicada</th>
                         <th>Propietario / Inquilino</th>
                         <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     {{#each propiedades}}
-                        <tr>
+                        <tr data-operacion="{{this.operacion}}" data-dias="{{this.diasPublicada}}">
                             <td>
                                 <div class="fw-bold text-tono-217">{{this.titulo}}</div>
                                 <small class="text-muted">📍 {{this.direccion}} · {{this.localidad}}</small>
@@ -99,7 +103,13 @@
                                 <span class="badge bg-dark text-capitalize">{{this.tipo}}</span>
                             </td>
                             <td class="fw-bold">
-                                {{this.moneda}} {{this.precio}}
+                                {{this.moneda}} {{formatPrecio this.precio}}
+                            </td>
+                            <td>
+                                <div class="small fw-semibold">{{this.fechaPublicacion}}</div>
+                                <span class="badge {{this.badgeAntiguedad}}" style="font-size: 0.72rem;">
+                                    {{#if this.diasPublicada}}Hace {{this.diasPublicada}} días{{else}}Publicada hoy{{/if}}
+                                </span>
                             </td>
                             <td>
                                 <div class="small"><strong>Prop:</strong> {{#if this.propietarioNombre}}{{this.propietarioNombre}}{{else}}-{{/if}}</div>
@@ -119,7 +129,7 @@
                         </tr>
                     {{else}}
                         <tr>
-                            <td colspan="5" class="text-center py-4 text-muted">
+                            <td colspan="6" class="text-center py-4 text-muted">
                                 Todavía no hay propiedades cargadas en el sistema.
                             </td>
                         </tr>
@@ -133,17 +143,32 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // Filtro instantáneo en la tabla de administración
     const inputBuscar = document.getElementById('buscadorAdmin');
-    const filas = document.querySelectorAll('#tablaPropiedadesAdmin tbody tr');
+    const selectFiltro = document.getElementById('filtroRapidoAdmin');
+    const filas = document.querySelectorAll('#tablaPropiedadesAdmin tbody tr[data-operacion]');
 
-    inputBuscar?.addEventListener('input', (e) => {
-        const texto = e.target.value.toLowerCase().trim();
+    function filtrarCartera() {
+        const texto = (inputBuscar?.value || '').toLowerCase().trim();
+        const filtro = selectFiltro?.value || 'todas';
+
         filas.forEach(fila => {
             const contenido = fila.innerText.toLowerCase();
-            fila.style.display = contenido.includes(texto) ? '' : 'none';
+            const op = (fila.dataset.operacion || '').toLowerCase();
+            const dias = Number(fila.dataset.dias || 0);
+
+            const coincideTexto = contenido.includes(texto);
+            let coincideFiltro = true;
+
+            if (filtro === 'alquiler') coincideFiltro = op === 'alquiler';
+            else if (filtro === 'venta') coincideFiltro = op === 'venta';
+            else if (filtro === 'antiguas') coincideFiltro = dias > 90;
+
+            fila.style.display = (coincideTexto && coincideFiltro) ? '' : 'none';
         });
-    });
+    }
+
+    inputBuscar?.addEventListener('input', filtrarCartera);
+    selectFiltro?.addEventListener('change', filtrarCartera);
 });
 
 function confirmarEliminar(id, titulo) {

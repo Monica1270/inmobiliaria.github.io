@@ -1,0 +1,139 @@
+<div class="container py-5">
+    <!-- Botón Volver -->
+    <div class="mb-4">
+        <a href="/propiedades" class="btn btn-outline-secondary btn-sm">
+            ← Volver al catálogo
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Columna Izquierda: Fotos y Descripción -->
+        <div class="col-lg-8">
+            <!-- Galería / Carrusel de Fotos -->
+            <div class="card shadow-sm overflow-hidden mb-4">
+                {{#if propiedad.imagenes.length}}
+                <div id="carruselPropiedad" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        {{#each propiedad.imagenes}}
+                        <div class="carousel-item {{#if @first}}active{{/if}}">
+                            <img src="{{this}}" class="d-block w-100" style="height: 450px; object-fit: cover;"
+                                alt="{{../propiedad.titulo}}">
+                        </div>
+                        {{/each}}
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carruselPropiedad"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carruselPropiedad"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+                {{else}}
+                <img src="{{propiedad.imagenPortada}}" class="w-100" style="height: 420px; object-fit: cover;"
+                    alt="{{propiedad.titulo}}">
+                {{/if}}
+            </div>
+
+            <!-- Descripción -->
+            <div class="card shadow-sm p-4 mb-4">
+                <h2 class="h5 fw-bold mb-3">Descripción de la propiedad</h2>
+                <p class="mb-0" style="white-space: pre-line;">{{propiedad.descripcion}}</p>
+            </div>
+
+            <!-- Características Técnicas -->
+            <div class="card shadow-sm p-4">
+                <h2 class="h5 fw-bold mb-3">Ficha Técnica y Comodidades</h2>
+                <div class="row g-3 small mb-3">
+                    {{#if propiedad.supCubierta}}<div class="col-6 col-md-4"><strong>Sup. Cubierta:</strong>
+                        {{propiedad.supCubierta}} m²</div>{{/if}}
+                    {{#if propiedad.supTerreno}}<div class="col-6 col-md-4"><strong>Sup. Terreno:</strong>
+                        {{propiedad.supTerreno}} m²</div>{{/if}}
+                    {{#if propiedad.supDescubierta}}<div class="col-6 col-md-4"><strong>Sup. Descubierta:</strong>
+                        {{propiedad.supDescubierta}} m²</div>{{/if}}
+                    {{#if propiedad.estadoPropiedad}}<div class="col-6 col-md-4"><strong>Estado:</strong>
+                        {{propiedad.estadoPropiedad}}</div>{{/if}}
+                    {{#if propiedad.antiguedad}}<div class="col-6 col-md-4"><strong>Antigüedad:</strong>
+                        {{propiedad.antiguedad}} años</div>{{/if}}
+                    {{#if propiedad.disposicion}}<div class="col-6 col-md-4"><strong>Disposición:</strong>
+                        {{propiedad.disposicion}}</div>{{/if}}
+                </div>
+
+                {{#if propiedad.ambientesDetalle.length}}
+                <h3 class="h6 fw-bold mt-3">Ambientes</h3>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    {{#each propiedad.ambientesDetalle}}
+                    <span class="badge bg-light text-dark border">{{this}}</span>
+                    {{/each}}
+                </div>
+                {{/if}}
+
+                {{#if propiedad.servicios.length}}
+                <h3 class="h6 fw-bold mt-3">Servicios</h3>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    {{#each propiedad.servicios}}
+                    <span class="badge bg-light text-dark border">{{this}}</span>
+                    {{/each}}
+                </div>
+                {{/if}}
+
+                {{#if propiedad.instalaciones.length}}
+                <h3 class="h6 fw-bold mt-3">Instalaciones</h3>
+                <div class="d-flex flex-wrap gap-2">
+                    {{#each propiedad.instalaciones}}
+                    <span class="badge bg-light text-dark border">{{this}}</span>
+                    {{/each}}
+                </div>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Precio, Ubicación y Contacto -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm p-4 sticky-top" style="top: 90px;">
+                <div class="mb-2">
+                    <span class="badge bg-primary text-uppercase">{{propiedad.operacion}}</span>
+                    <span class="badge bg-dark text-capitalize">{{propiedad.tipo}}</span>
+                </div>
+
+                <h1 class="h4 fw-bold mb-1">{{propiedad.titulo}}</h1>
+                <p class="text-muted small mb-3">📍 {{propiedad.direccion}}, {{propiedad.localidad}}</p>
+
+                <div class="border-top border-bottom py-3 my-3">
+                    <div class="h3 fw-bold text-lombardi mb-0">
+                        {{propiedad.moneda}} {{formatPrecio propiedad.precio}}
+                    </div>
+                    {{#if propiedad.expensas}}
+                    <small class="text-muted">+ ${{formatPrecio propiedad.expensas}} de expensas
+                        ({{propiedad.tipoExpensas}})</small>
+                    {{/if}}
+                </div>
+
+                <!-- Iconos rápidos -->
+                <div class="row text-center g-2 mb-4 small">
+                    <div class="col-4 border-end">
+                        <div class="fw-bold fs-6">{{propiedad.dormitorios}}</div>
+                        <div class="text-muted">Dorm.</div>
+                    </div>
+                    <div class="col-4 border-end">
+                        <div class="fw-bold fs-6">{{propiedad.banos}}</div>
+                        <div class="text-muted">Baños</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="fw-bold fs-6">{{propiedad.cocheras}}</div>
+                        <div class="text-muted">Cocheras</div>
+                    </div>
+                </div>
+                <a href="/whatsapp?area=propiedad&id={{propiedad._id}}" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-success w-100 mb-2">
+                    Consultar por WhatsApp
+                </a>
+
+                <a href="/contacto" class="btn btn-outline-primary w-100">
+                    Agendar visita
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

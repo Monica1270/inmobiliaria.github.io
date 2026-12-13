@@ -14,8 +14,7 @@
                 <select name="tipo" class="form-select form-select-sm">
                     <option value="">Todos</option>
                     <option value="casa" {{#if (eq filtros.tipo 'casa' )}}selected{{/if}}>Casa / Chalet</option>
-                    <option value="departamento" {{#if (eq filtros.tipo 'departamento' )}}selected{{/if}}>Depto / PH
-                    </option>
+                    <option value="departamento" {{#if (eq filtros.tipo 'departamento' )}}selected{{/if}}>Depto / PH</option>
                     <option value="local" {{#if (eq filtros.tipo 'local' )}}selected{{/if}}>Local</option>
                     <option value="terreno" {{#if (eq filtros.tipo 'terreno' )}}selected{{/if}}>Terreno</option>
                     <option value="cochera" {{#if (eq filtros.tipo 'cochera' )}}selected{{/if}}>Cochera</option>
@@ -60,8 +59,8 @@
             <div class="card h-100 shadow-sm overflow-hidden">
                 <div class="position-relative">
                     <a href="/propiedades/{{this._id}}">
-                        {{#if this.imagenPrincipal}}
-                        <img src="{{this.imagenPrincipal}}" class="card-img-top" alt="{{this.titulo}}"
+                        {{#if this.imagenPortada}}
+                        <img src="{{this.imagenPortada}}" class="card-img-top" alt="{{this.titulo}}"
                             style="height: 190px; object-fit: cover;">
                         {{else}}
                         <img src="/imagenesinmobiliaria/logo.png" class="card-img-top bg-light p-4"
@@ -103,14 +102,15 @@
 
                     <div class="d-flex justify-content-between align-items-center pt-3">
                         <div>
-                            <div class="fw-bold fs-6 text-tono-217 lh-1">{{this.moneda}} {{this.precio}}</div>
+                            <div class="fw-bold fs-6 text-tono-217 lh-1">{{this.moneda}} {{formatPrecio this.precio}}</div>
                             <small class="text-muted" style="font-size: 0.72rem;">{{#if this.expensas}}Expensas:
-                                ${{this.expensas}}{{else}}Sin expensas{{/if}}</small>
+                                ${{formatPrecio this.expensas}}{{else}}Sin expensas{{/if}}</small>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <a href="https://wa.me" target="_blank" rel="noopener noreferrer"
-                                class="btn btn-success btn-sm rounded-circle d-flex align-items-center justify-content-center"
-                                style="width: 32px; height: 32px;" title="Consultar por WhatsApp">💬</a>
+                            <a href="/whatsapp?area=propiedad&id={{this._id}}" target="_blank" rel="noopener noreferrer"
+    class="btn btn-success btn-sm rounded-circle d-flex align-items-center justify-content-center"
+    style="width: 32px; height: 32px;" title="Consultar por WhatsApp">💬</a>
+
                             <a href="/propiedades/{{this._id}}"
                                 class="fw-bold text-lombardi text-decoration-none small">Ver +</a>
                         </div>

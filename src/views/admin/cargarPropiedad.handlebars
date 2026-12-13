@@ -4,8 +4,10 @@
         <span class="badge bg-secondary">Ficha Técnica</span>
     </div>
 
-    <form action="/api/propiedades" method="POST" class="card shadow-sm p-4">
-        
+    <form action="{{#if esEdicion}}/admin/propiedades/editar/{{propiedad._id}}{{else}}/api/propiedades{{/if}}"
+        method="POST" enctype="multipart/form-data" class="card shadow-sm p-4">
+
+
         <!-- 1. SELECTOR PRINCIPAL -->
         <div class="row g-3 mb-4 pb-3 border-bottom bg-light p-3 rounded">
             <div class="col-md-4">
@@ -44,7 +46,8 @@
         <div class="row g-3 mb-4">
             <div class="col-md-6">
                 <label class="form-label">Título de publicación *</label>
-                <input type="text" name="titulo" class="form-control" placeholder="Ej: Chalet 4 amb. con pileta y quincho" required>
+                <input type="text" name="titulo" class="form-control"
+                    placeholder="Ej: Chalet 4 amb. con pileta y quincho" required>
             </div>
             <div class="col-md-2">
                 <label class="form-label">Moneda</label>
@@ -55,12 +58,16 @@
             </div>
             <div class="col-md-4">
                 <label class="form-label">Precio *</label>
-                <input type="number" name="precio" class="form-control" required>
+                <input type="text" id="precioVisual" class="form-control" placeholder="Ej: 1.400.000"
+                    value="{{#if propiedad.precio}}{{formatPrecio propiedad.precio}}{{/if}}" inputmode="numeric"
+                    required>
+                <input type="hidden" name="precio" id="precioReal" value="{{propiedad.precio}}">
             </div>
 
             <div class="col-md-4">
                 <label class="form-label">Localidad / Barrio *</label>
-                <input type="text" name="localidad" class="form-control" placeholder="Ej: Del Viso / Tortuguitas" required>
+                <input type="text" name="localidad" class="form-control" placeholder="Ej: Del Viso / Tortuguitas"
+                    required>
             </div>
             <div class="col-md-4">
                 <label class="form-label">Calle *</label>
@@ -85,8 +92,12 @@
             </div>
             <div class="col-md-3">
                 <label class="form-label">Expensas ($)</label>
-                <input type="number" name="expensas" class="form-control">
+                <input type="text" id="expensasVisual" class="form-control" placeholder="Ej: 85.000"
+                    value="{{#if propiedad.expensas}}{{formatPrecio propiedad.expensas}}{{/if}}" inputmode="numeric">
+                <input type="hidden" name="expensas" id="expensasReal" value="{{propiedad.expensas}}">
             </div>
+
+
             <div class="col-md-3">
                 <label class="form-label">Tipo de expensas</label>
                 <select name="tipoExpensas" class="form-select">
@@ -180,6 +191,8 @@
                         <option value="Parquet">Parquet</option>
                         <option value="Alfombra">Alfombra</option>
                         <option value="Goma">Goma</option>
+                        <option value="Cerámica">Cerámica</option>
+                        <option value="Porcelanato">Porcelanato</option>
                     </select>
                 </div>
             </div>
@@ -187,6 +200,288 @@
             <!-- Medidas de ambientes de la casa -->
             <p class="fw-bold small text-muted mb-2">Medidas de Ambientes (opcional)</p>
             <div class="row g-2">
-                <div class="col-md-3"><input type="text" name="medidas[dormitorios]" class="form-control form-control-sm" placeholder="Dormitorios (ej: 3x3.5 / 4x4)"></div>
-                <div class="col-md-3"><input type="text" name="medidas[living]" class="form-control form-control-sm" placeholder="Living"></div>
-                <div class="col-md-3"><input type="text" name="medidas[comedor]" class="form-control form-control-sm" placeholder="Comedor"></div>
+                <div class="col-md-3"><input type="text" name="medidas[dormitorios]"
+                        class="form-control form-control-sm" placeholder="Dormitorios (ej: 3x3.5 / 4x4)"></div>
+                <div class="col-md-3"><input type="text" name="medidas[living]" class="form-control form-control-sm"
+                        placeholder="Living"></div>
+                <div class="col-md-3"><input type="text" name="medidas[comedor]" class="form-control form-control-sm"
+                        placeholder="Comedor"></div>
+                <div class="col-md-3"><input type="text" name="medidas[cocina]" class="form-control form-control-sm"
+                        placeholder="Cocina"></div>
+                <div class="col-md-3"><input type="text" name="medidas[lavadero]" class="form-control form-control-sm"
+                        placeholder="Lavadero"></div>
+                <div class="col-md-3"><input type="text" name="medidas[jardin]" class="form-control form-control-sm"
+                        placeholder="Jardín"></div>
+                <div class="col-md-3"><input type="text" name="medidas[pileta]" class="form-control form-control-sm"
+                        placeholder="Pileta"></div>
+            </div>
+        </div>
+
+        <!-- BLOQUE EXCLUSIVO: DEPARTAMENTO / PH -->
+        <div id="bloque-departamento" class="bloque-condicional border-top pt-4 mb-4 d-none">
+            <h5 class="text-success mb-3">3. Detalles de Departamento / PH</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Subtipo</label>
+                    <select name="subtipo" class="form-select">
+                        <option value="Departamento">Departamento</option>
+                        <option value="PH">PH</option>
+                        <option value="Semipiso">Semipiso</option>
+                        <option value="Piso">Piso</option>
+                        <option value="Dúplex">Dúplex</option>
+                        <option value="Monoambiente">Monoambiente</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Disposición</label>
+                    <select name="disposicion" class="form-select">
+                        <option value="">Seleccionar...</option>
+                        <option value="Frente">Frente</option>
+                        <option value="Contrafrente">Contrafrente</option>
+                        <option value="Lateral">Lateral</option>
+                        <option value="Interno">Interno</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Orientación</label>
+                    <select name="orientacion" class="form-select">
+                        <option value="">Seleccionar...</option>
+                        <option value="Norte">Norte</option>
+                        <option value="Sur">Sur</option>
+                        <option value="Este">Este</option>
+                        <option value="Oeste">Oeste</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="aptoProfesional" value="true"
+                            id="chkAptoProf">
+                        <label class="form-check-label" for="chkAptoProf">Apto profesional</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="dependencia" value="true" id="chkDep">
+                        <label class="form-check-label" for="chkDep">Dependencia de servicio</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE EXCLUSIVO: LOCAL COMERCIAL -->
+        <div id="bloque-local" class="bloque-condicional border-top pt-4 mb-4 d-none">
+            <h5 class="text-success mb-3">3. Detalles de Local Comercial</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Última actividad</label>
+                    <input type="text" name="local[ultimaActividad]" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de local</label>
+                    <input type="text" name="local[tipoLocal]" class="form-control" placeholder="A la calle / Galería">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Metros a esquina</label>
+                    <input type="number" name="local[metrosEsquina]" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE EXCLUSIVO: TERRENO / LOTE -->
+        <div id="bloque-terreno" class="bloque-condicional border-top pt-4 mb-4 d-none">
+            <h5 class="text-success mb-3">3. Detalles de Terreno / Lote</h5>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Long. Fondo (m)</label>
+                    <input type="number" step="0.01" name="longFondo" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">FOT</label>
+                    <input type="text" name="terreno[fot]" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">FOS</label>
+                    <input type="text" name="terreno[fos]" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Zonificación</label>
+                    <input type="text" name="terreno[zonificacion]" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE EXCLUSIVO: COCHERA -->
+        <div id="bloque-cochera" class="bloque-condicional border-top pt-4 mb-4 d-none">
+            <h5 class="text-success mb-3">3. Detalles de Cochera</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Cobertura</label>
+                    <select name="cochera[tipoCobertura]" class="form-select">
+                        <option value="Cubierta">Cubierta</option>
+                        <option value="Semicubierta">Semicubierta</option>
+                        <option value="Descubierta">Descubierta</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de acceso</label>
+                    <select name="cochera[tipoAcceso]" class="form-select">
+                        <option value="Portón automático">Portón automático</option>
+                        <option value="Rampa fija">Rampa fija</option>
+                        <option value="Rampa móvil">Rampa móvil</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tamaño vehículo</label>
+                    <select name="cochera[tipoCoche]" class="form-select">
+                        <option value="Auto grande / Camioneta">Auto grande / Camioneta</option>
+                        <option value="Auto mediano">Auto mediano</option>
+                        <option value="Auto chico">Auto chico</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <!-- 4. CHECKBOXES DE CATÁLOGOS -->
+        <h5 class="text-primary mb-3 border-top pt-4">4. Ambientes, Servicios e Instalaciones</h5>
+        <div class="accordion mb-4" id="acordeonCatalogos">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#colAmbientes">
+                        Ambientes ({{catalogos.ambientes.length}} opciones)
+                    </button>
+                </h2>
+                <div id="colAmbientes" class="accordion-collapse collapse" data-bs-parent="#acordeonCatalogos">
+                    <div class="accordion-body">
+                        <div class="row g-2">
+                            {{#each catalogos.ambientes}}
+                            <div class="col-6 col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="ambientesDetalle"
+                                        value="{{this}}" id="amb_{{@index}}">
+                                    <label class="form-check-label small" for="amb_{{@index}}">{{this}}</label>
+                                </div>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#colServicios">
+                        Servicios ({{catalogos.servicios.length}} opciones)
+                    </button>
+                </h2>
+                <div id="colServicios" class="accordion-collapse collapse" data-bs-parent="#acordeonCatalogos">
+                    <div class="accordion-body">
+                        <div class="row g-2">
+                            {{#each catalogos.servicios}}
+                            <div class="col-6 col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="servicios" value="{{this}}"
+                                        id="serv_{{@index}}">
+                                    <label class="form-check-label small" for="serv_{{@index}}">{{this}}</label>
+                                </div>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#colInstalaciones">
+                        Instalaciones ({{catalogos.instalaciones.length}} opciones)
+                    </button>
+                </h2>
+                <div id="colInstalaciones" class="accordion-collapse collapse" data-bs-parent="#acordeonCatalogos">
+                    <div class="accordion-body">
+                        <div class="row g-2">
+                            {{#each catalogos.instalaciones}}
+                            <div class="col-6 col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="instalaciones"
+                                        value="{{this}}" id="inst_{{@index}}">
+                                    <label class="form-check-label small" for="inst_{{@index}}">{{this}}</label>
+                                </div>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. DESCRIPCIÓN Y FOTOS -->
+        <h5 class="text-primary mb-3 border-top pt-4">5. Descripción y Fotografías</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-12">
+                <label class="form-label">Descripción completa de la propiedad *</label>
+                <textarea name="descripcion" rows="4" class="form-control" required>{{propiedad.descripcion}}</textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Fotografías (máx. 10 fotos)</label>
+                <input type="file" name="imagenes" class="form-control" accept="image/*" multiple>
+            </div>
+        </div>
+
+        <!-- 6. GESTIÓN INTERNA -->
+        <h5 class="text-primary mb-3 border-top pt-4">6. Gestión Interna (Opcional)</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label class="form-label">Propietario (Nombre y Apellido)</label>
+                <input type="text" name="propietarioNombre" value="{{propiedad.propietarioNombre}}"
+                    class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Inquilino (dejar vacío si está disponible)</label>
+                <input type="text" name="inquilinoNombre" value="{{propiedad.inquilinoNombre}}" class="form-control"
+                    placeholder="Disponible">
+            </div>
+        </div>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <div class="d-flex flex-wrap justify-content-end gap-2 pt-4 mt-4 border-top">
+            <a href="/admin/panel" class="btn btn-outline-secondary">Cancelar</a>
+            {{#unless esEdicion}}
+            <button type="submit" name="accion" value="continuar" class="btn btn-outline-primary">
+                Guardar y cargar otra
+            </button>
+            {{/unless}}
+            <button type="submit" name="accion" value="guardar" class="btn btn-primary px-4">
+                {{#if esEdicion}}Guardar cambios{{else}}Guardar propiedad{{/if}}
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const inputVisual = document.getElementById('precioVisual');
+        const inputReal = document.getElementById('precioReal');
+
+        if (inputVisual && inputReal) {
+            inputVisual.addEventListener('input', (e) => {
+                const soloNumeros = e.target.value.replace(/\D/g, '');
+                inputReal.value = soloNumeros;
+                e.target.value = soloNumeros ? Number(soloNumeros).toLocaleString('es-AR') : '';
+            });
+        }
+
+        const selectorTipo = document.getElementById('selectorTipo');
+        const bloques = document.querySelectorAll('.bloque-condicional');
+
+        function actualizarBloqueTipo() {
+            const tipoElegido = selectorTipo?.value || 'casa';
+            bloques.forEach(b => b.classList.add('d-none'));
+            const activo = document.getElementById(`bloque-${tipoElegido}`);
+            if (activo) activo.classList.remove('d-none');
+        }
+
+        selectorTipo?.addEventListener('change', actualizarBloqueTipo);
+        actualizarBloqueTipo();
+    });
+</script>

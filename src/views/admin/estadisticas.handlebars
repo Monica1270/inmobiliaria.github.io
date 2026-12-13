@@ -1,0 +1,306 @@
+<div class="container py-5">
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <a href="/admin/panel" class="text-decoration-none small text-muted">← Volver al Panel de Gestión</a>
+            <h1 class="h3 fw-bold mb-0 mt-1">Estadísticas y Rendimiento de Cartera</h1>
+            <p class="text-muted small mb-0">Evolución de visitas, contactos por propiedad y coordinación de muestras.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" id="btnExportarExcel" class="btn btn-success btn-sm fw-semibold">
+                📥 Exportar Tabla a Excel (.csv)
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. GRÁFICOS ESTILO ARGENPROP (VISTAS VS CONTACTOS) -->
+    <div class="card shadow-sm p-4 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+            <h2 class="h6 fw-bold mb-0" id="tituloGraficos">Evolución General · Toda la Cartera (Últimos 15 días)</h2>
+            <select id="selectorPropiedadGrafico" class="form-select form-select-sm" style="max-width: 320px;">
+                <option value="todas">📊 Ver toda la cartera completa</option>
+                {{#each propiedades}}
+                    <option value="{{this._id}}" data-vistas="{{this.vistas}}" data-titulo="{{this.direccion}} · {{this.localidad}}">{{this.direccion}} · {{this.localidad}}</option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="border rounded p-3 bg-light">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold text-primary">● Vistas Web</span>
+                        <span class="badge bg-primary" id="badgeTotalVistas">{{totales.vistas}} totales</span>
+                    </div>
+                    <canvas id="graficoVistas" height="140"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="border rounded p-3 bg-light">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold text-success">● Consultas y WhatsApp</span>
+                        <span class="badge bg-success" id="badgeTotalContactos">{{totales.contactos}} totales</span>
+                    </div>
+                    <canvas id="graficoContactos" height="140"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. BARRA DE FILTROS + TABLA DINÁMICA DE RENDIMIENTO -->
+    <div class="card shadow-sm p-4 mb-5">
+        <h2 class="h5 fw-bold mb-3">Tabla Dinámica de Rendimiento por Propiedad</h2>
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-4">
+                <input type="text" id="filtroTexto" class="form-control form-control-sm" placeholder="🔍 Buscar dirección, localidad o título...">
+            </div>
+            <div class="col-6 col-md-3">
+                <select id="filtroTipo" class="form-select form-select-sm">
+                    <option value="">Todos los tipos</option>
+                    <option value="casa">Casa</option>
+                    <option value="departamento">Departamento / PH</option>
+                    <option value="local">Local</option>
+                    <option value="terreno">Terreno</option>
+                    <option value="cochera">Cochera</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <select id="filtroOperacion" class="form-select form-select-sm">
+                    <option value="">Todas las operaciones</option>
+                    <option value="alquiler">Alquiler</option>
+                    <option value="venta">Venta</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="button" id="btnLimpiarFiltros" class="btn btn-outline-secondary btn-sm w-100">Limpiar</button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="tablaRendimiento">
+                <thead class="table-light small text-uppercase text-muted">
+                    <tr>
+                        <th>Propiedad / Dirección</th>
+                        <th>Operación</th>
+                        <th>Publicada</th>
+                        <th class="text-center">Vistas Web</th>
+                        <th class="text-center">Consultas</th>
+                        <th class="text-center">Clics WhatsApp</th>
+                        <th class="text-center">Visitas Agendadas</th>
+                        <th class="text-center">Tasa Interés</th>
+                        <th class="text-end">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each propiedades}}
+                        <tr data-tipo="{{this.tipo}}" data-operacion="{{this.operacion}}" data-vistas="{{this.vistas}}" data-consultas="{{this.consultasCount}}" data-wa="{{this.whatsappCount}}" data-visitas="{{this.visitasCount}}">
+                            <td>
+                                <a href="/propiedades/{{this._id}}" class="fw-bold text-decoration-none text-tono-217">{{this.direccion}} · {{this.localidad}}</a>
+                                <div class="small text-muted text-truncate" style="max-width: 240px;">{{this.titulo}}</div>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary text-uppercase">{{this.operacion}}</span>
+                                <span class="badge bg-secondary text-capitalize">{{this.tipo}}</span>
+                            </td>
+                            <td>
+                                <div class="small fw-semibold">{{this.fechaPublicacion}}</div>
+                                <span class="badge {{this.badgeAntiguedad}}" style="font-size: 0.7rem;">{{this.diasPublicada}} días</span>
+                            </td>
+                            <td class="text-center fw-bold">{{this.vistas}}</td>
+                            <td class="text-center">{{this.consultasCount}}</td>
+                            <td class="text-center">{{this.whatsappCount}}</td>
+                            <td class="text-center">{{this.visitasCount}}</td>
+                            <td class="text-center">
+                                <span class="badge {{this.badgeInteres}}">{{this.etiquetaInteres}} ({{this.tasaInteres}}%)</span>
+                            </td>
+                            <td class="text-end">
+                                {{#if this.publicada}}
+                                    <span class="badge bg-success">Activa</span>
+                                {{else}}
+                                    <span class="badge bg-warning text-dark">Pausada</span>
+                                {{/if}}
+                            </td>
+                        </tr>
+                    {{else}}
+                        <tr>
+                            <td colspan="9" class="text-center py-4 text-muted">No hay propiedades cargadas todavía.</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+                <tfoot class="table-secondary fw-bold">
+                    <tr>
+                        <td>TOTAL CARTERA</td>
+                        <td id="totalProps">{{propiedades.length}} props.</td>
+                        <td>—</td>
+                        <td class="text-center" id="totalVistas">{{totales.vistas}}</td>
+                        <td class="text-center" id="totalConsultas">{{totales.consultas}}</td>
+                        <td class="text-center" id="totalWa">{{totales.whatsapp}}</td>
+                        <td class="text-center" id="totalVisitas">{{totales.visitas}}</td>
+                        <td class="text-center">—</td>
+                        <td class="text-end">—</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3. PLANILLA DE COORDINACIÓN DE VISITAS (TIPO EXCEL) -->
+    <div class="card shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="h5 fw-bold mb-0">Planilla de Coordinación de Visitas</h2>
+                <small class="text-muted">Agenda operativa de muestras: día, hora, cliente y agente asignado.</small>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0 small">
+                <thead class="table-light text-uppercase">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Propiedad / Dirección</th>
+                        <th>Cliente Interesado</th>
+                        <th>Teléfono Cliente</th>
+                        <th>Quién Muestra</th>
+                        <th>Celular Agente</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">
+                            Aún no hay visitas agendadas. Se completará automáticamente cuando conectemos el formulario de citas y consultas.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{!-- <script src="https://jsdelivr.net"></script> --}}
+<script src="/chartjs/chart.umd.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const dias = ['Día 1', 'Día 3', 'Día 5', 'Día 7', 'Día 9', 'Día 11', 'Día 13', 'Hoy'];
+    const vistasCartera = Number('{{totales.vistas}}') || 0;
+
+    function generarSerie(total) {
+        if (total <= 0) return new Array(8).fill(0);
+        return [0, 0, 0, 0, 0, Math.floor(total * 0.3), Math.floor(total * 0.7), total];
+    }
+
+    const chartVistas = new Chart(document.getElementById('graficoVistas'), {
+        type: 'line',
+        data: {
+            labels: dias,
+            datasets: [{
+                label: 'Vistas',
+                data: generarSerie(vistasCartera),
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.15)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+
+    const chartContactos = new Chart(document.getElementById('graficoContactos'), {
+        type: 'line',
+        data: {
+            labels: dias,
+            datasets: [{
+                label: 'Contactos',
+                data: new Array(8).fill(0),
+                borderColor: '#198754',
+                backgroundColor: 'rgba(25, 135, 84, 0.15)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+
+    const selectorGrafico = document.getElementById('selectorPropiedadGrafico');
+    selectorGrafico?.addEventListener('change', (e) => {
+        const opcion = e.target.selectedOptions[0];
+        if (e.target.value === 'todas') {
+            document.getElementById('tituloGraficos').innerText = 'Evolución General · Toda la Cartera (Últimos 15 días)';
+            document.getElementById('badgeTotalVistas').innerText = vistasCartera + ' totales';
+            chartVistas.data.datasets[0].data = generarSerie(vistasCartera);
+        } else {
+            const vistasProp = Number(opcion.dataset.vistas || 0);
+            document.getElementById('tituloGraficos').innerText = 'Evolución · ' + opcion.dataset.titulo;
+            document.getElementById('badgeTotalVistas').innerText = vistasProp + ' totales';
+            chartVistas.data.datasets[0].data = generarSerie(vistasProp);
+        }
+        chartVistas.update();
+    });
+
+    const filtroTexto = document.getElementById('filtroTexto');
+    const filtroTipo = document.getElementById('filtroTipo');
+    const filtroOperacion = document.getElementById('filtroOperacion');
+    const filas = document.querySelectorAll('#tablaRendimiento tbody tr[data-tipo]');
+
+    function filtrarTabla() {
+        const txt = filtroTexto.value.toLowerCase().trim();
+        const tipo = filtroTipo.value.toLowerCase();
+        const op = filtroOperacion.value.toLowerCase();
+
+        let count = 0, sumVistas = 0, sumCons = 0, sumWa = 0, sumVis = 0;
+
+        filas.forEach(fila => {
+            const coincideTxt = fila.innerText.toLowerCase().includes(txt);
+            const coincideTipo = !tipo || fila.dataset.tipo === tipo;
+            const coincideOp = !op || fila.dataset.operacion === op;
+
+            if (coincideTxt && coincideTipo && coincideOp) {
+                fila.style.display = '';
+                count++;
+                sumVistas += Number(fila.dataset.vistas || 0);
+                sumCons += Number(fila.dataset.consultas || 0);
+                sumWa += Number(fila.dataset.wa || 0);
+                sumVis += Number(fila.dataset.visitas || 0);
+            } else {
+                fila.style.display = 'none';
+            }
+        });
+
+        document.getElementById('totalProps').innerText = count + ' props.';
+        document.getElementById('totalVistas').innerText = sumVistas;
+        document.getElementById('totalConsultas').innerText = sumCons;
+        document.getElementById('totalWa').innerText = sumWa;
+        document.getElementById('totalVisitas').innerText = sumVis;
+    }
+
+    filtroTexto?.addEventListener('input', filtrarTabla);
+    filtroTipo?.addEventListener('change', filtrarTabla);
+    filtroOperacion?.addEventListener('change', filtrarTabla);
+    document.getElementById('btnLimpiarFiltros')?.addEventListener('click', () => {
+        filtroTexto.value = '';
+        filtroTipo.value = '';
+        filtroOperacion.value = '';
+        filtrarTabla();
+    });
+
+    document.getElementById('btnExportarExcel')?.addEventListener('click', () => {
+        let csv = 'Propiedad;Operacion;Publicada;Vistas Web;Consultas;WhatsApp;Visitas Agendadas;Estado\n';
+        filas.forEach(fila => {
+            if (fila.style.display !== 'none') {
+                const cols = fila.querySelectorAll('td');
+                const prop = cols[0].innerText.replace(/\n/g, ' ').trim();
+                const op = cols[1].innerText.replace(/\n/g, ' ').trim();
+                const pub = cols[2].innerText.replace(/\n/g, ' ').trim();
+                csv += '"' + prop + '";"' + op + '";"' + pub + '";' + cols[3].innerText.trim() + ';' + cols[4].innerText.trim() + ';' + cols[5].innerText.trim() + ';' + cols[6].innerText.trim() + ';"' + cols[8].innerText.trim() + '"\n';
+            }
+        });
+        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'estadisticas_lombardi_propiedades.csv';
+        link.click();
+    });
+});
+</script>
